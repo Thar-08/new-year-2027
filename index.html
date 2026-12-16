@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090817" />
+  <title>Happy New Year 2027 ✨</title>
+  <style>
+    :root {
+      --gold: #f5d58a;
+      --pink: #f2a9c6;
+      --cream: #fff5e5;
+      --muted: #c9bfd5;
+      --glass: rgba(255,255,255,.075);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(104,70,133,.34), transparent 48%),
+        radial-gradient(ellipse at 10% 80%, rgba(119,54,100,.18), transparent 42%),
+        linear-gradient(145deg, #080713 0%, #151027 52%, #090817 100%);
+    }
+    #stars, #fireworks {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    #stars { z-index: 0; }
+    #fireworks { z-index: 4; }
+    .page {
+      position: relative; z-index: 2;
+      width: min(920px, 92%);
+      margin: 0 auto;
+      padding: 28px 0 50px;
+      text-align: center;
+    }
+    .topline {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--gold); letter-spacing: .25em;
+      text-transform: uppercase; font: 11px/1.5 Arial, sans-serif;
+      padding: 10px 15px; border: 1px solid rgba(245,213,138,.25);
+      border-radius: 99px; background: rgba(255,255,255,.035);
+    }
+    .sparkle { color: var(--pink); }
+    h1 {
+      margin: 28px 0 8px;
+      font-size: clamp(48px, 10vw, 88px);
+      line-height: .98; font-weight: 400; letter-spacing: -.045em;
+      color: var(--cream);
+      text-shadow: 0 0 35px rgba(242,169,198,.16);
+    }
+    h1 span {
+      display: block; margin-top: 10px;
+      color: var(--gold); font-style: italic;
+      font-size: .72em; letter-spacing: .015em;
+    }
+    .subtitle {
+      max-width: 570px; margin: 22px auto 0;
+      color: var(--muted); font: 15px/1.9 Arial, sans-serif;
+    }
+    .divider {
+      width: 90px; height: 1px; margin: 30px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .count-label {
+      color: var(--gold); text-transform: uppercase;
+      letter-spacing: .28em; font: 11px Arial, sans-serif;
+      margin-bottom: 18px;
+    }
+    .countdown {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 12px; max-width: 650px; margin: 0 auto;
+    }
+    .timebox {
+      padding: 20px 8px 17px; border-radius: 18px;
+      border: 1px solid rgba(245,213,138,.2);
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      box-shadow: 0 12px 40px rgba(0,0,0,.16);
+      backdrop-filter: blur(10px);
+    }
+    .number {
+      display: block; color: var(--cream);
+      font: 400 clamp(30px, 6vw, 48px)/1 Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .unit {
+      display: block; margin-top: 10px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .18em;
+      font: 10px Arial, sans-serif;
+    }
+    .message-card {
+      max-width: 680px; margin: 38px auto 0; padding: 30px 25px;
+      border-radius: 22px; border: 1px solid rgba(242,169,198,.2);
+      background: var(--glass); box-shadow: 0 20px 70px rgba(0,0,0,.2);
+      backdrop-filter: blur(12px);
+    }
+    .message-card .eyebrow {
+      color: var(--pink); text-transform: uppercase;
+      letter-spacing: .24em; font: 10px Arial, sans-serif;
+    }
+    h2 {
+      margin: 14px 0 12px; color: var(--gold);
+      font-size: clamp(25px, 5vw, 36px); font-weight: 400; font-style: italic;
+    }
+    .message-card p {
+      max-width: 530px; margin: 0 auto;
+      color: var(--muted); font: 14px/1.9 Arial, sans-serif;
+    }
+    button {
+      cursor: pointer; border: 0; color: #21172a;
+      background: linear-gradient(110deg, #f5d58a, #f2b9c9);
+      border-radius: 99px; padding: 14px 24px; margin-top: 24px;
+      font: 600 12px Arial, sans-serif; letter-spacing: .08em;
+      box-shadow: 0 8px 28px rgba(242,169,198,.18);
+      transition: transform .2s, box-shadow .2s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(242,169,198,.28); }
+    button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .surprise {
+      max-height: 0; opacity: 0; overflow: hidden;
+      transition: max-height .8s ease, opacity .6s ease, margin .6s ease;
+      color: var(--cream); font-size: 17px; line-height: 1.9;
+      font-style: italic;
+    }
+    .surprise.show { max-height: 260px; opacity: 1; margin-top: 22px; }
+    .music-note { margin-top: 23px; color: #a99db8; font: 11px Arial, sans-serif; }
+    .footer {
+      margin-top: 38px; color: #92879f;
+      font: 11px/1.8 Arial, sans-serif; letter-spacing: .08em;
+    }
+    .heart { color: var(--pink); }
+    @media (max-width: 520px) {
+      .page { padding-top: 22px; }
+      .countdown { gap: 7px; }
+      .timebox { padding: 17px 3px 14px; border-radius: 13px; }
+      .unit { font-size: 8px; letter-spacing: .12em; }
+      .message-card { padding: 26px 18px; }
+      .subtitle { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <canvas id="fireworks"></canvas>
+
+  <main class="page">
+    <div class="topline"><span class="sparkle">✦</span> A little New Year magic <span class="sparkle">✦</span></div>
+
+    <h1>Happy New Year<span>2027</span></h1>
+    <p class="subtitle">
+      A new year, a fresh chapter, and a thousand little moments waiting to become beautiful memories.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="count-label" id="countLabel">Counting down to a new beginning</div>
+    <section class="countdown" aria-label="Countdown to New Year">
+      <div class="timebox"><span class="number" id="days">00</span><span class="unit">Days</span></div>
+      <div class="timebox"><span class="number" id="hours">00</span><span class="unit">Hours</span></div>
+      <div class="timebox"><span class="number" id="minutes">00</span><span class="unit">Minutes</span></div>
+      <div class="timebox"><span class="number" id="seconds">00</span><span class="unit">Seconds</span></div>
+    </section>
+
+    <section class="message-card">
+      <div class="eyebrow">For someone special</div>
+      <h2>To more memories together ♡</h2>
+      <p>
+        Thank you for being a beautiful part of my story. May this year bring you
+        happiness, peace, new adventures, and countless reasons to smile.
+        Whatever the days may bring, let's make the little moments count.
+      </p>
+      <button id="surpriseButton" type="button">Open Your New Year Surprise ✨</button>
+      <div class="surprise" id="surpriseMessage">
+        Here's to another chapter filled with laughter, dreams, silly moments,
+        and memories we'll look back on with a smile. Happy New Year! <span class="heart">♥</span>
+      </div>
+      <div class="music-note">A soft original melody is waiting for you</div>
+      <button id="musicButton" type="button" aria-pressed="false">♫ Play Music</button>
+    </section>
+
+    <div class="footer">Made with <span class="heart">♥</span> and a little THAYA magic<br/>Wishing you a wonderful 2027</div>
+  </main>
+
+  <script>
+    // New Year countdown uses Chennai / India time (UTC+05:30).
+    const target = new Date("2027-01-01T00:00:00+05:30").getTime();
+    const pad = n => String(n).padStart(2, "0");
+
+    function updateCountdown() {
+      const remaining = target - Date.now();
+      if (remaining <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => document.getElementById(id).textContent = "00");
+        document.getElementById("countLabel").textContent = "The new year is here — Happy 2027!";
+        launchCelebration();
+        return;
+      }
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      document.getElementById("days").textContent = pad(days);
+      document.getElementById("hours").textContent = pad(hours);
+      document.getElementById("minutes").textContent = pad(minutes);
+      document.getElementById("seconds").textContent = pad(seconds);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById("surpriseButton").addEventListener("click", () => {
+      const note = document.getElementById("surpriseMessage");
+      note.classList.toggle("show");
+      document.getElementById("surpriseButton").textContent =
+        note.classList.contains("show") ? "Close Surprise ♡" : "Open Your New Year Surprise ✨";
+    });
+
+    // Twinkling star background.
+    const starCanvas = document.getElementById("stars");
+    const sctx = starCanvas.getContext("2d");
+    let stars = [];
+    function resizeStars() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      starCanvas.width = innerWidth * dpr;
+      starCanvas.height = innerHeight * dpr;
+      starCanvas.style.width = innerWidth + "px";
+      starCanvas.style.height = innerHeight + "px";
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({length: Math.min(150, Math.floor(innerWidth / 7))}, () => ({
+        x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+        r: Math.random() * 1.4 + .25, a: Math.random() * .65 + .15,
+        speed: Math.random() * .012 + .003
+      }));
+    }
+    function drawStars(t) {
+      sctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const star of stars) {
+        const alpha = star.a * (.65 + .35 * Math.sin(t * star.speed + star.x));
+        sctx.beginPath(); sctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        sctx.fillStyle = `rgba(255,239,210,${alpha})`; sctx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+    resizeStars(); requestAnimationFrame(drawStars);
+    addEventListener("resize", resizeStars);
+
+    // Lightweight celebratory fireworks canvas.
+    const fw = document.getElementById("fireworks");
+    const fctx = fw.getContext("2d");
+    let particles = [], celebrationStarted = false;
+    function resizeFireworks() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      fw.width = innerWidth * dpr; fw.height = innerHeight * dpr;
+      fw.style.width = innerWidth + "px"; fw.style.height = innerHeight + "px";
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeFireworks(); addEventListener("resize", resizeFireworks);
+    function burst(x, y) {
+      const colors = ["#f5d58a", "#f2a9c6", "#d8c4ff", "#ffffff"];
+      for (let i = 0; i < 48; i++) {
+        const angle = Math.random() * Math.PI * 2, speed = Math.random() * 3.5 + 1;
+        particles.push({x, y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed,
+          life: 1, color: colors[Math.floor(Math.random()*colors.length)]});
+      }
+    }
+    function animateFireworks() {
+      fctx.clearRect(0, 0, innerWidth, innerHeight);
+      particles = particles.filter(p => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.vy += .025; p.life -= .012;
+        fctx.globalAlpha = Math.max(0, p.life);
+        fctx.fillStyle = p.color; fctx.beginPath(); fctx.arc(p.x, p.y, 2, 0, Math.PI*2); fctx.fill();
+      }
+      fctx.globalAlpha = 1;
+      requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+    function launchCelebration() {
+      if (celebrationStarted) return;
+      celebrationStarted = true;
+      let count = 0;
+      const timer = setInterval(() => {
+        burst(Math.random()*innerWidth, Math.random()*innerHeight*.55 + 30);
+        if (++count > 18) clearInterval(timer);
+      }, 450);
+    }
+
+    // Original soft ambient melody generated in-browser; no audio files needed.
+    let audioContext = null, masterGain = null, musicTimer = null, noteIndex = 0;
+    const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23,
+                    261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66];
+    function playNote(freq, start) {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.055, start + .08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.25);
+      osc.connect(gain); gain.connect(masterGain);
+      osc.start(start); osc.stop(start + 1.3);
+    }
+    async function startMusic() {
+      audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+      await audioContext.resume();
+      masterGain = audioContext.createGain();
+      masterGain.gain.value = .55; masterGain.connect(audioContext.destination);
+      noteIndex = 0;
+      musicTimer = setInterval(() => {
+        if (!audioContext || audioContext.state !== "running") return;
+        playNote(melody[noteIndex % melody.length], audioContext.currentTime);
+        if (noteIndex % 4 === 0) playNote(melody[(noteIndex + 2) % melody.length] / 2, audioContext.currentTime);
+        noteIndex++;
+      }, 650);
+      playNote(melody[0], audioContext.currentTime);
+      document.getElementById("musicButton").textContent = "Ⅱ Pause Music";
+      document.getElementById("musicButton").setAttribute("aria-pressed", "true");
+    }
+    function stopMusic() {
+      if (musicTimer) clearInterval(musicTimer);
+      musicTimer = null;
+      if (audioContext) audioContext.suspend();
+      document.getElementById("musicButton").textContent = "♫ Play Music";
+      document.getElementById("musicButton").setAttribute("aria-pressed", "false");
+    }
+    document.getElementById("musicButton").addEventListener("click", async () => {
+      if (musicTimer) stopMusic(); else await startMusic();
+    });
+  </script>
+</body>
+</html>
